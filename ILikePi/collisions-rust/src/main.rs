@@ -6,7 +6,7 @@ struct Particle {
     mass: f64,
 }
 
-const DIGITS: u32 = 9;
+const DIGITS: u32 = 10;
 
 fn main() {
     let number_of_collisions: u64 = 0;
@@ -41,7 +41,7 @@ fn calculate(mut big: Particle, mut small: Particle, mut number_of_collisions: u
         }
         number_of_collisions += 1;
         if number_of_collisions % 10u64.pow(DIGITS - 2) == 0 {
-            println!("Update: {}", number_of_collisions);
+            println!("{}", number_of_collisions);
         }
     }
 

@@ -5,7 +5,7 @@ use indicatif::ProgressIterator;
 
 fn main() {
     let digits = 10;
-    let iterations = 10000000u32;
+    let iterations = 1000000000u32;
 
     let mut pi: u128 = 0;
     let base = 10u128.pow(digits);
