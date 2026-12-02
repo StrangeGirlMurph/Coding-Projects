@@ -1,4 +1,4 @@
-use std::fs;
+use std::{fs, time::Instant};
 
 pub fn day2_part1(input: &str) -> usize {
     let mut last = 'r';
@@ -59,6 +59,16 @@ fn get_waypoint(position: usize) -> char {
 
 fn main() {
     let input = fs::read_to_string("input/day02.txt").unwrap();
-    println!("Day 2, Part 1: {}", day2_part1(&input));
-    println!("Day 2, Part 2: {}", day2_part2(&input));
+    let time = Instant::now();
+    println!(
+        "Day 2, Part 1: {} (took {:?})",
+        day2_part1(&input),
+        time.elapsed()
+    );
+    let time = Instant::now();
+    println!(
+        "Day 2, Part 2: {}  (took {:?})",
+        day2_part2(&input),
+        time.elapsed()
+    );
 }

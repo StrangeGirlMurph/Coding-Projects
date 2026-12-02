@@ -1,4 +1,4 @@
-use std::fs;
+use std::{fs, time::Instant};
 
 pub fn day9_part1(input: &str) -> usize {
     input.lines().count()
@@ -10,6 +10,16 @@ pub fn day9_part2(input: &str) -> usize {
 
 fn main() {
     let input = fs::read_to_string("input/day09.txt").unwrap();
-    println!("Day 9, Part 1: {}", day9_part1(&input));
-    println!("Day 9, Part 2: {}", day9_part2(&input));
+    let time = Instant::now();
+    println!(
+        "Day 9, Part 1: {} (took {:?})",
+        day9_part1(&input),
+        time.elapsed()
+    );
+    let time = Instant::now();
+    println!(
+        "Day 9, Part 2: {}  (took {:?})",
+        day9_part2(&input),
+        time.elapsed()
+    );
 }
