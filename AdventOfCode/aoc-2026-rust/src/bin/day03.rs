@@ -82,13 +82,14 @@ pub fn day3_part2(input: &str) -> usize {
             // rotated squares
             tree_grid
                 .iter()
-                // references below that would create a left corner out of bounds
+                // references below that would create a left corner out of left bounds
                 .take(anchor_row + anchor_col + 1)
                 .skip(*anchor_row + 1)
                 .for_each(|(reference_row, reference_line)| {
                     reference_line
                         .iter()
                         .skip_while(|i| *i <= anchor_col)
+                        // references to the right of that would create a bottom corner out of the lower bounds
                         .take_while(|i| grid.len() >= reference_row + (*i - anchor_col))
                         .for_each(|reference_col| {
                             let dx = reference_col - anchor_col;
