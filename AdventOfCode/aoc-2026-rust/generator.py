@@ -5,11 +5,11 @@ for i in range(3, 13):
         file.write(f"""use std::{{fs, time::Instant}};
 
 pub fn day{i}_part1(input: &str) -> usize {{
-    input.lines().count()
+    input.trim().lines().count()
 }}
 
 pub fn day{i}_part2(input: &str) -> usize {{
-    input.lines().count()
+    input.trim().lines().count()
 }}
 
 fn main() {{

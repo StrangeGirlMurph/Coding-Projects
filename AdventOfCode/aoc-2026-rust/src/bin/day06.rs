@@ -1,11 +1,11 @@
 use std::{fs, time::Instant};
 
 pub fn day6_part1(input: &str) -> usize {
-    input.lines().count()
+    input.trim().lines().count()
 }
 
 pub fn day6_part2(input: &str) -> usize {
-    input.lines().count()
+    input.trim().lines().count()
 }
 
 fn main() {
