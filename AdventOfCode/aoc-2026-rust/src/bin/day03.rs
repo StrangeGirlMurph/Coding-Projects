@@ -7,19 +7,30 @@ pub fn day3_part1(input: &str) -> usize {
         .map(|line| line.chars().map(|char| char == '#').collect::<Vec<_>>())
         .collect::<Vec<_>>();
 
+    let tree_grid: Vec<(usize, Vec<usize>)> = grid
+        .iter()
+        .enumerate()
+        .map(|(i, line)| {
+            (
+                i,
+                line.iter()
+                    .enumerate()
+                    .filter_map(|(i, c)| c.then_some(i))
+                    .collect(),
+            )
+        })
+        .collect();
+
     let mut count = 0;
 
-    grid.iter().enumerate().for_each(|(row1, line)| {
-        let mut tree_counter = 0;
-        let trees = line.iter().enumerate().filter(|(_, c)| **c);
-        trees.clone().for_each(|(col1, c)| {
-            tree_counter += 1;
-            trees.clone().skip(tree_counter).for_each(|(col2, d)| {
-                let length = col2 - col1;
-                let row2 = row1 + length;
+    tree_grid.iter().for_each(|(anchor_row, anchor_line)| {
+        anchor_line.iter().enumerate().for_each(|(i, anchor_col)| {
+            anchor_line.iter().skip(i + 1).for_each(|ref_col| {
+                let length = ref_col - anchor_col;
+                let second_row = anchor_row + length;
 
-                if match grid.get(row2) {
-                    Some(e) => e[col1] && e[col2],
+                if match grid.get(second_row) {
+                    Some(e) => e[*anchor_col] && e[*ref_col],
                     None => false,
                 } {
                     count += 1;
@@ -32,7 +43,66 @@ pub fn day3_part1(input: &str) -> usize {
 }
 
 pub fn day3_part2(input: &str) -> usize {
-    input.trim().lines().count()
+    let grid = input
+        .trim()
+        .lines()
+        .map(|line| line.chars().map(|char| char == '#').collect::<Vec<_>>())
+        .collect::<Vec<_>>();
+
+    let tree_grid: Vec<(usize, Vec<usize>)> = grid
+        .iter()
+        .enumerate()
+        .map(|(i, line)| {
+            (
+                i,
+                line.iter()
+                    .enumerate()
+                    .filter_map(|(i, c)| c.then_some(i))
+                    .collect(),
+            )
+        })
+        .collect();
+
+    let mut count = 0;
+
+    tree_grid.iter().for_each(|(anchor_row, anchor_line)| {
+        anchor_line.iter().enumerate().for_each(|(i, anchor_col)| {
+            // normal squares
+            anchor_line.iter().skip(i + 1).for_each(|ref_col| {
+                let length = ref_col - anchor_col;
+                let second_row = anchor_row + length;
+
+                if match grid.get(second_row) {
+                    Some(e) => e[*anchor_col] && e[*ref_col],
+                    None => false,
+                } {
+                    count += 1;
+                }
+            });
+            // rotated squares
+            tree_grid
+                .iter()
+                .skip(*anchor_row + 1)
+                .for_each(|(reference_row, reference_line)| {
+                    reference_line
+                        .iter()
+                        .skip_while(|i| *i <= anchor_col)
+                        .for_each(|reference_col| {
+                            let dx = reference_col - anchor_col;
+                            let dy = reference_row - anchor_row;
+
+                            if let Some(bottom_line) = grid.get(reference_row + dx)
+                                && *bottom_line.get(reference_col - dy).unwrap_or(&false)
+                                && *grid[anchor_row + dx].get(anchor_col - dy).unwrap_or(&false)
+                            {
+                                count += 1;
+                            }
+                        });
+                });
+        });
+    });
+
+    count
 }
 
 fn main() {
@@ -45,7 +115,7 @@ fn main() {
     );
     let time = Instant::now();
     println!(
-        "Day 3, Part 2: {}  (took {:?})",
+        "Day 3, Part 2: {} (took {:?})",
         day3_part2(&input),
         time.elapsed()
     );
