@@ -13,23 +13,18 @@ pub fn day4_part1(input: &str) -> usize {
 
         let mut guess = 1;
 
-        loop {
+        'outer: loop {
             let mut slots = vec!['-'; guess];
-            let mut pass = true;
             for (position, char) in positions.iter() {
-                let i = position % guess;
-                if slots[i] == '-' || slots[i] == **char {
-                    slots[i] = **char;
+                let offset = position % guess;
+                if slots[offset] == '-' || slots[offset] == **char {
+                    slots[offset] = **char;
                 } else {
-                    pass = false;
-                    break;
+                    guess += 1;
+                    continue 'outer;
                 }
             }
-            if pass {
-                break;
-            } else {
-                guess += 1;
-            }
+            break;
         }
 
         instructions += guess;
@@ -49,23 +44,18 @@ pub fn day4_part2(input: &str) -> usize {
         .filter(|(_, char)| **char != '?')
         .collect();
 
-    loop {
+    'outer: loop {
         let mut slots = vec!['-'; instructions];
-        let mut pass = true;
         for (position, char) in positions.iter() {
-            let i = position % instructions;
-            if slots[i] == '-' || slots[i] == **char {
-                slots[i] = **char;
+            let offset = position % instructions;
+            if slots[offset] == '-' || slots[offset] == **char {
+                slots[offset] = **char;
             } else {
-                pass = false;
-                break;
+                instructions += 1;
+                continue 'outer;
             }
         }
-        if pass {
-            break;
-        } else {
-            instructions += 1;
-        }
+        break;
     }
 
     instructions
