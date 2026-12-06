@@ -52,7 +52,7 @@ pub fn day6_part1(input: &str) -> usize {
     grid[length / 2][length / 2]
 }
 
-pub fn day6_part2(input: &str) -> usize {
+pub fn day6_part2(input: &str) {
     let mut neighbors: Vec<Vec<usize>> = vec![vec![]; 2100];
 
     input.lines().for_each(|line| {
@@ -152,11 +152,9 @@ pub fn day6_part2(input: &str) -> usize {
     let b2 = (29, 59);
     let b3 = (56, 35);
 
-    println!("{:?},{:?},{:?}", a1, a2, a3);
-    println!("{:?},{:?},{:?}", b1, b2, b3);
-    println!("{:?}", x);
-
-    0
+    println!("Before: {:?},{:?},{:?}", a1, a2, a3);
+    println!("After: {:?},{:?},{:?}", b1, b2, b3);
+    println!("Where does {:?} go?", x);
 }
 
 fn main() {
@@ -169,9 +167,6 @@ fn main() {
         time.elapsed()
     );
     let time = Instant::now();
-    println!(
-        "Day 6, Part 2: {} (took {:?})",
-        day6_part2(input),
-        time.elapsed()
-    );
+    day6_part2(input);
+    println!("Day 6, Part 2: - (took {:?})", time.elapsed());
 }
