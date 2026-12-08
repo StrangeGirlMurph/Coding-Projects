@@ -18,16 +18,16 @@ pub fn day8_part1() -> String {
 
 pub fn day8_part2() -> String {
     let seed: String = "rvjqnghc".to_string();
-    let start: u128 = 100000000000000 + 1239;
-    let length: u128 = 16;
+    let start = 100000000000000 + 1239;
+    let length = 16;
 
     let mut solution = String::new();
     for i in start..start + length {
         let mut position = i;
-        let mut n: u128 = 15000000;
-        let mut offset = seed.len() as u128 + n * (n + 1) / 2 - n;
+        let mut n = 14143000; // 8 + n * (n+1)/2 > 100000000001255
+        let mut offset = seed.len() + n * (n + 1) / 2 - n;
 
-        while position > seed.len() as u128 {
+        while position > seed.len() {
             while position <= offset {
                 n -= 1;
                 offset -= n;
@@ -36,7 +36,7 @@ pub fn day8_part2() -> String {
             position = n + n - (position - offset);
         }
 
-        solution.push(seed.chars().nth((position - 1) as usize).unwrap());
+        solution.push(seed.chars().nth(position - 1).unwrap());
     }
 
     solution
