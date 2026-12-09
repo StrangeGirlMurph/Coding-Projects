@@ -1,9 +1,9 @@
 use std::time::Instant;
 
 pub fn day8_part1() -> String {
-    let seed: String = "abcde".to_string();
-    let start: usize = 60;
-    let length: usize = 8;
+    let seed: String = "rvjqnghc".to_string();
+    let start: usize = 1239;
+    let length: usize = 16;
     let mut s: String = seed;
     let mut n = 1;
 
