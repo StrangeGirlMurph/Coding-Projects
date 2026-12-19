@@ -1,37 +1,79 @@
-THE HUMANE SOFTWARE LICENSE (v 1.0)
+THE HUMANE SOFTWARE LICENSE (v2.0)
 
-Copyright © 2023 Murphy
+Copyright © 2026 Murphy
 
 This is humane software, released for free use by individuals and organizations
-that do not operate by unmoral or for-profit principles and follow the Universal
-Declaration of Human Rights by the United Nations.
+that do not operate by immoral or exploitative for-profit principles and that
+respect the Universal Declaration of Human Rights by the United Nations.
 
-Permission is hereby granted, free of charge, to any person or organization
-(the "User") obtaining a copy of this software and associated documentation
-files (the "Software"), to use, copy, modify, merge and/or distribute
-copies of the Software, subject to the following conditions:
+Definitions:
+- "You" (or "Your") means any individual or legal entity exercising permissions
+  under this license.
+- "Software" means this software and any associated documentation files
+  provided with it.
 
-1. The above copyright notice and this permission notice shall be
-   included in all copies or modified versions of the Software.
+Redistribution and use in source and binary forms, with or without modification,
+are permitted free of charge, provided that the following conditions are met:
 
-2. The User is one of the following:
+1. Redistributions of source code (whether modified or unmodified) must retain
+   the above copyright notice, this list of conditions, and the following
+   disclaimer. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions, and the following disclaimer in the
+   documentation and/or other materials provided with the distribution. If You
+   modify the Software and distribute it (in source or binary form), You must
+   clearly note that You changed it, license the modified version solely under
+   this same license, and make its complete corresponding source code available
+   free of charge to recipients under this same license.
+
+2. You are one of the following:
    a. An individual person, laboring for themselves
    b. A non-profit organization
    c. An educational institution
    d. An organization that seeks shared profit for all of its members,
       and allows non-members to set the cost of their labor
+   (Exception: hosting providers, mirrors, CDNs, and package registries may
+   store, cache, and transmit unmodified copies solely to make the Software
+   available under this license, provided they do not otherwise use or
+   modify it.)
 
-3. The User must act under intentions that do not violate
-   the Universal Declaration of Human Rights by the United Nations.
+3. You must not use the Software in ways that violate the human rights
+   principles reflected in the Universal Declaration of Human Rights by
+   the United Nations.
 
-4. If the User is an organization, then the User is not
-   law enforcement or military, or working for or under either.
+4. If You are an organization, You are not law enforcement, military, border
+   enforcement, an intelligence agency, or a private military or security
+   contractor, nor working for, under, or contracted by any of them.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT EXPRESS OR IMPLIED WARRANTY OF ANY KIND,
-INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR
-A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS BE LIABLE
-FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE
-OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+5. You may not use the Software for text and data mining (including automated
+   scraping for that purpose), or to train, fine-tune, or evaluate
+   artificial intelligence or machine learning models. All rights to such
+   uses are expressly reserved by the copyright holder (including under
+   Article 4 of EU Directive 2019/790).
+
+Patent License:
+Subject to the terms and conditions of this license, each author and contributor
+grants You a perpetual, worldwide, non-exclusive, no-charge, royalty-free,
+irrevocable (except as stated below) patent license to make, have made, use,
+offer to sell, sell, import, and otherwise transfer the Software, where such
+license applies only to patent claims licensable by them that are necessarily
+infringed by their contribution(s) alone or by combination of their
+contribution(s) with the Software to which such contribution(s) was submitted.
+If You institute patent litigation against any entity alleging that the Software
+or a contribution incorporated within it constitutes patent infringement, then
+any patent licenses granted to You under this license for the Software shall
+terminate as of the date such litigation is filed.
+
+THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT EXPRESS OR IMPLIED WARRANTY OF ANY
+KIND, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS,
+COPYRIGHT HOLDERS, OR CONTRIBUTORS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE, EXCEPT TO THE EXTENT PROHIBITED BY APPLICABLE LAW.
+
+Severability:
+If any provision of this license is held to be invalid or unenforceable, that
+provision shall be narrowed or excluded only to the minimum extent necessary,
+and the remaining provisions shall continue in full force and effect.
 
 See: <https://github.com/StrangeGirlMurph/The-Humane-Software-License>
